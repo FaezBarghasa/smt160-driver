@@ -156,7 +156,13 @@ impl Diagnostics {
     pub fn jitter_p2p(&self) -> u32 {
         let max = self.max_ticks.load(Ordering::Relaxed);
         let min = self.min_ticks.load(Ordering::Relaxed);
-        if max >= min { max - min } else { 0 }
+        max.saturating_sub(min)
+    }
+}
+
+impl Default for Diagnostics {
+    fn default() -> Self {
+        Self::new()
     }
 }
 
@@ -169,6 +175,12 @@ impl Diagnostics {
 pub struct JitterHistogram {
     /// Buckets: < -20, -20..-11, -10..-6, -5..-2, -1..1, 2..5, 6..10, 11..20, > 20
     pub counts: [u32; 9],
+}
+
+impl Default for JitterHistogram {
+    fn default() -> Self {
+        Self::new()
+    }
 }
 
 impl JitterHistogram {

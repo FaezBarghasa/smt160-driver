@@ -264,10 +264,10 @@ where
         if !self.hal.is_new_data_available() {
             // If we exceed the timeout limit, set the SENSOR_TIMEOUT flag and notify the observer
             if elapsed_ms >= self.config.timeout_ms as u64 {
-                if !self.status.contains(Smt160Status::SENSOR_TIMEOUT) {
-                    if let Some(obs) = &self.observer {
-                        obs.on_signal_lost();
-                    }
+                if !self.status.contains(Smt160Status::SENSOR_TIMEOUT)
+                    && let Some(obs) = &self.observer
+                {
+                    obs.on_signal_lost();
                 }
                 self.status.insert(Smt160Status::SENSOR_TIMEOUT);
             }
@@ -288,10 +288,10 @@ where
         let mean = self.diagnostics.mean_period();
         if mean > 0 && sigma > (mean * I32F32::from_num(0.015)) {
             // Signal noise is too high, notify the observer if this is a new error condition
-            if !self.status.contains(Smt160Status::SIGNAL_NOISY) {
-                if let Some(obs) = &self.observer {
-                    obs.on_hardware_error();
-                }
+            if !self.status.contains(Smt160Status::SIGNAL_NOISY)
+                && let Some(obs) = &self.observer
+            {
+                obs.on_hardware_error();
             }
             self.status.insert(Smt160Status::SIGNAL_NOISY);
         } else {
@@ -333,21 +333,19 @@ where
                 if let Some(threshold) = self.config.threshold {
                     let currently_above = filtered > threshold;
 
-                    if let Some(was_above) = self.last_above_threshold {
-                        if currently_above != was_above {
-                            let is_rising = currently_above && !was_above;
-                            // Check if the current transition matches the configured trigger edge
-                            let matches_edge = match self.config.trigger_edge {
-                                crate::types::TriggerEdge::Rising => is_rising,
-                                crate::types::TriggerEdge::Falling => !is_rising,
-                                crate::types::TriggerEdge::Both => true,
-                            };
+                    if let Some(was_above) = self.last_above_threshold
+                        && currently_above != was_above
+                    {
+                        let is_rising = currently_above && !was_above;
+                        // Check if the current transition matches the configured trigger edge
+                        let matches_edge = match self.config.trigger_edge {
+                            crate::types::TriggerEdge::Rising => is_rising,
+                            crate::types::TriggerEdge::Falling => !is_rising,
+                            crate::types::TriggerEdge::Both => true,
+                        };
 
-                            if matches_edge {
-                                if let Some(obs) = &self.observer {
-                                    obs.on_threshold_crossed(filtered);
-                                }
-                            }
+                        if matches_edge && let Some(obs) = &self.observer {
+                            obs.on_threshold_crossed(filtered);
                         }
                     }
                     self.last_above_threshold = Some(currently_above);
@@ -404,10 +402,10 @@ where
             self.read_temperature::<M>()
         } else {
             // The wait operation failed (likely due to a timeout in the HAL), update status and notify observer
-            if !self.status.contains(Smt160Status::SENSOR_TIMEOUT) {
-                if let Some(obs) = &self.observer {
-                    obs.on_signal_lost();
-                }
+            if !self.status.contains(Smt160Status::SENSOR_TIMEOUT)
+                && let Some(obs) = &self.observer
+            {
+                obs.on_signal_lost();
             }
             self.status.insert(Smt160Status::SENSOR_TIMEOUT);
             None

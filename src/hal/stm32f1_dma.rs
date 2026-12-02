@@ -26,6 +26,12 @@ pub struct Smt160DmaBuffer<const N: usize> {
     raw: [u32; N],
 }
 
+impl<const N: usize> Default for Smt160DmaBuffer<N> {
+    fn default() -> Self {
+        Self::new()
+    }
+}
+
 impl<const N: usize> Smt160DmaBuffer<N> {
     /// Creates a new, zero-initialized DMA buffer.
     pub const fn new() -> Self {

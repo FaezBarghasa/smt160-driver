@@ -2,9 +2,14 @@
 name = "smt160-driver"
 version = "0.7.0"
 edition = "2024"
-authors = ["Faez Barghasa <faez.barghasa@gmail.com>"]
+authors = ["Faez Barghasa <faez.barghasa.org@gmail.com>"]
 description = "High-precision, zero-jitter async driver for SMT160 sensors on STM32"
 license = "MIT OR Apache-2.0"
+repository = "https://github.com/FaezBarghasa/smt160-driver"
+documentation = "https://docs.rs/smt160-driver"
+readme = "README.md"
+keywords = ["smt160", "stm32", "embedded-hal", "no-std", "temperature"]
+categories = ["embedded", "no-std", "hardware-support"]
 
 [dependencies]
 fixed = { version = "1.23", features = ["num-traits"] }
